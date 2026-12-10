@@ -81,6 +81,29 @@
     color: $grafite;
 }
 
-.como-chegar {
-    margin-top: 16px;
+.acoes {
+    // um bloco só, na largura da coluna:
+    // celular = um embaixo do outro; telas maiores = "Como chegar" em cima e os outros dois meio a meio
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 18px;
+
+    > * {
+        justify-content: center;
+    }
+
+    @media (min-width: 600px) {
+        grid-template-columns: 1fr 1fr;
+
+        > :first-child {
+            grid-column: 1 / -1;
+        }
+
+        // sem o botão da agenda (evento sem próxima data), o WhatsApp ocupa a linha toda
+        > :last-child:nth-child(2) {
+            grid-column: 1 / -1;
+        }
+    }
 }
+

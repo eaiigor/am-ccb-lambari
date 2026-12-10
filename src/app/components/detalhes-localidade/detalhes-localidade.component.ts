@@ -3,6 +3,9 @@ import { Location } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { EventoService, inicioDoDia } from 'src/app/service/eventos.service';
 import { EventosData } from 'src/app/interfaces/eventosData.model';
+import { baixarIcs, gerarIcs, linkWhatsApp, nomeDoArquivo } from 'src/app/service/compartilhar';
+
+const PASSADAS_VISIVEIS = 2;
 
 @Component({
   selector: 'app-detalhes-localidade',
@@ -30,11 +33,28 @@ export class DetalhesLocalidadeComponent implements OnInit {
       this.evento = this.eventoService.receberEventoPorId(Number(params['id']));
       if (!this.evento) return;
 
-      this.datas = this.evento.diasDeEvento.map(d => new Date(d)).sort((a, b) => a.getTime() - b.getTime());
+      const todas = this.evento.diasDeEvento.map(d => new Date(d));
+      const passadas = todas.filter(d => d < this.hoje);
+      // as próximas datas + as 2 últimas que já passaram
+      this.datas = [...passadas.slice(-PASSADAS_VISIVEIS), ...todas.filter(d => d >= this.hoje)];
       this.proximaData = this.datas.find(d => d >= this.hoje);
       this.mapaUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(this.evento.endereco);
       this.regional = this.eventoService.tipoDoEvento(this.evento) === 'regional';
     });
+  }
+
+  /** Endereço desta página, para compartilhar */
+  get link(): string {
+    return window.location.origin + this.router.url;
+  }
+
+  get whatsapp(): string {
+    return this.evento ? linkWhatsApp(this.evento, this.proximaData, this.link) : '';
+  }
+
+  adicionarNaAgenda(): void {
+    if (!this.evento || !this.proximaData) return;
+    baixarIcs(gerarIcs(this.evento, this.proximaData, this.link), nomeDoArquivo(this.evento));
   }
 
   telefone(contato: string): string {

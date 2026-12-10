@@ -39,9 +39,17 @@
                 </div>
             </div>
 
-            <a class="btn-escuro como-chegar" [href]="mapaUrl" target="_blank" rel="noopener">
-                <i class="mdi mdi-navigation-variant-outline"></i>Como chegar
-            </a>
+            <div class="acoes">
+                <a class="btn-escuro" [href]="mapaUrl" target="_blank" rel="noopener">
+                    <i class="mdi mdi-navigation-variant-outline"></i>Como chegar
+                </a>
+                <button *ngIf="proximaData" class="btn-claro" (click)="adicionarNaAgenda()">
+                    <i class="mdi mdi-calendar-plus-outline"></i>Adicionar à agenda
+                </button>
+                <a class="btn-claro" [href]="whatsapp" target="_blank" rel="noopener">
+                    <i class="mdi mdi-whatsapp"></i>Compartilhar no WhatsApp
+                </a>
+            </div>
         </div>
     </div>
 
