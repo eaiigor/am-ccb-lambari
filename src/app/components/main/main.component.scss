@@ -56,12 +56,14 @@
 
     transition: transform 0.2s $suave, box-shadow 0.2s;
 
-    &:hover {
-        box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.45);
+    @media (hover: hover) {
+        &:hover {
+            box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.45);
 
-        .seta {
-            opacity: 1;
-            transform: translateX(4px);
+            .seta {
+                opacity: 1;
+                transform: translateX(4px);
+            }
         }
     }
 

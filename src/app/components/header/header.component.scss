@@ -31,8 +31,15 @@
         transition: transform 0.3s $suave;
     }
 
-    &:hover img {
-        transform: rotate(-4deg) scale(1.05);
+    // só com mouse: no celular o "hover" fica preso depois do toque
+    @media (hover: hover) {
+        &:hover img {
+            transform: rotate(-4deg) scale(1.05);
+        }
+    }
+
+    &:active img {
+        transform: scale(0.94);
     }
 
     b {
