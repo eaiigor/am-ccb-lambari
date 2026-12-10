@@ -14,5 +14,5 @@
         <span *ngIf="modo === 'hora'">{{ subtituloHora }}</span>
     </div>
 
-    <img [src]="evento.imgIgreja" alt="" loading="lazy">
+    <img [src]="evento.imgIgreja | miniatura" alt="" loading="lazy">
 </a>

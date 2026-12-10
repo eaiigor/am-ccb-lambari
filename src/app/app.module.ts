@@ -14,6 +14,7 @@ import { EnsaioLocalComponent } from './components/ensaio-local/ensaio-local.com
 import { CalendarioComponent } from './components/calendario/calendario.component';
 import { EventoItemComponent } from './components/evento-item/evento-item.component';
 import { MesCurtoPipe } from './pipes/mes-curto.pipe';
+import { MiniaturaPipe } from './pipes/miniatura.pipe';
 
 registerLocaleData(localePt);
 
@@ -28,7 +29,8 @@ registerLocaleData(localePt);
     EnsaioLocalComponent,
     CalendarioComponent,
     EventoItemComponent,
-    MesCurtoPipe
+    MesCurtoPipe,
+    MiniaturaPipe
   ],
   imports: [
     BrowserModule,

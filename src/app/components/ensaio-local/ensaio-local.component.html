@@ -10,7 +10,7 @@
     <div class="grade" *ngFor="let k of [filtro]">
         <a *ngFor="let igreja of igrejasFiltradas; let i = index" class="igreja cascata" [style.--i]="i"
             [routerLink]="['/detalhes-localidade', igreja.id]">
-            <img [src]="igreja.img" alt="" loading="lazy">
+            <img [src]="igreja.img | miniatura" alt="" loading="lazy">
             <div>
                 <b>{{ igreja.nome }}</b>
                 <span *ngIf="proximaData.get(igreja.id) as data; else soCidade">Próximo: {{ data | date:'d' }} de {{ data | mesCurto }}</span>
