@@ -13,12 +13,6 @@ body {
     background: $fundo;
     color: $tinta;
     -webkit-font-smoothing: antialiased;
-    // espaço para a barra de abas fixa no celular
-    padding-bottom: 84px;
-
-    @media (min-width: $desktop) {
-        padding-bottom: 0;
-    }
 }
 
 button {
@@ -94,7 +88,7 @@ h3 {
     margin-bottom: 3px;
 
     &.t-regional {
-        background: $tinta;
+        background: $fundo-escuro;
         color: #fff;
     }
 }
@@ -132,8 +126,8 @@ h3 {
     }
 
     &.prox {
-        background: $tinta;
-        border-color: $tinta;
+        background: $fundo-escuro;
+        border-color: $fundo-escuro;
         color: #fff;
 
         span {
@@ -146,23 +140,76 @@ h3 {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: $tinta;
+    background: $fundo-escuro;
     color: #fff;
     padding: 12px 18px;
     border-radius: 999px;
     text-decoration: none;
     font-weight: 700;
+    transition: transform 0.15s, box-shadow 0.2s;
+
+    &:hover {
+        box-shadow: 0 6px 18px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    &:active {
+        transform: scale(0.96);
+    }
+}
+
+// ---------- animações ----------
+// keyframes globais: os componentes usam pelo nome (entra, aparece, vem-da-direita...)
+@keyframes entra {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+@keyframes aparece {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes vem-da-direita {
+    from {
+        opacity: 0;
+        transform: translateX(24px);
+    }
+}
+
+@keyframes vem-da-esquerda {
+    from {
+        opacity: 0;
+        transform: translateX(-24px);
+    }
+}
+
+@keyframes pulinho {
+    50% {
+        transform: scale(1.12);
+    }
 }
 
 @media (prefers-reduced-motion: no-preference) {
     .pagina {
-        animation: entra 0.25s ease-out;
+        animation: entra 0.35s $suave;
     }
 
-    @keyframes entra {
-        from {
-            opacity: 0;
-            transform: translateY(6px);
-        }
+    // itens de lista entrando em cascata (o atraso vem do template: --i = índice)
+    .cascata {
+        animation: entra 0.4s $suave both;
+        animation-delay: calc(var(--i, 0) * 45ms);
+    }
+}
+
+// Quem pediu para reduzir movimento no aparelho não vê animação nenhuma
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
     }
 }

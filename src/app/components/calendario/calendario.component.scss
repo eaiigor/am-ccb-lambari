@@ -2,6 +2,8 @@
 
 :host {
     display: block;
+    // o mês deslizando não pode criar rolagem lateral
+    overflow-x: clip;
 }
 
 .cal-topo {
@@ -92,8 +94,41 @@
 
     &.sel,
     &.sel:hover {
-        background: $tinta;
+        background: $fundo-escuro;
         color: #fff;
+    }
+
+    transition: background-color $rapido, color $rapido, transform $rapido;
+
+    &.tem:active {
+        transform: scale(0.92);
+    }
+}
+
+.redondo,
+.hoje-btn {
+    transition: background-color $rapido, transform $rapido;
+
+    &:active {
+        transform: scale(0.92);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .dias.entra-direita {
+        animation: vem-da-direita 0.3s $suave;
+    }
+
+    .dias.entra-esquerda {
+        animation: vem-da-esquerda 0.3s $suave;
+    }
+
+    .dia.sel {
+        animation: pulinho 0.3s $suave;
+    }
+
+    .dia-detalhe {
+        animation: entra 0.3s $suave;
     }
 }
 
@@ -145,4 +180,10 @@
     font-weight: 800;
     color: $grafite;
     margin: 16px 0 8px;
+}
+
+.lista-eventos {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }

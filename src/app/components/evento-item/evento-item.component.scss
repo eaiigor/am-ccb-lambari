@@ -4,10 +4,6 @@
     display: block;
 }
 
-:host + :host {
-    margin-top: 8px;
-}
-
 .ev {
     display: flex;
     align-items: center;
@@ -16,11 +12,35 @@
     border-radius: $r-md;
     text-decoration: none;
     background: $card-evento;
-    transition: background-color 0.15s, box-shadow 0.15s;
+    transition: background-color 0.2s, box-shadow 0.2s, transform 0.2s $suave;
 
     &:hover {
         background: $card-evento-hover;
         box-shadow: inset 0 0 0 1px $card-evento-borda-hover;
+    }
+
+    // toque no celular: o card "afunda" um pouco
+    &:active {
+        transform: scale(0.98);
+    }
+
+    img {
+        transition: transform 0.3s $suave;
+    }
+}
+
+// mouse (computador): o card sobe levemente e a foto aproxima
+@media (hover: hover) {
+    .ev:hover {
+        transform: translateY(-2px);
+
+        img {
+            transform: scale(1.06);
+        }
+    }
+
+    .ev:active {
+        transform: translateY(0) scale(0.99);
     }
 }
 
@@ -60,8 +80,10 @@
         color: $grafite;
     }
 
+    // sem a "caixinha" clara: só o texto do tipo (o regional continua com fundo escuro)
     .tipo:not(.t-regional) {
-        background: #fff;
+        background: none;
+        padding: 0;
     }
 }
 

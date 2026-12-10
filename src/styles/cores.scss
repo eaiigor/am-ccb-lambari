@@ -2,6 +2,10 @@
 $papel: #ffffff;
 $fundo: #f1f1f2;
 $tinta: #1d1d1f;
+// Fundos escuros (destaque, botões, item selecionado), sempre com texto branco.
+// #767676 é o cinza mais claro que ainda passa no mínimo de contraste (WCAG AA, 4,5:1).
+// Não clarear além disso, senão o texto branco fica difícil de ler.
+$fundo-escuro: #767676;
 $grafite: #48484a;
 $cinza: #86868b;
 $linha: #e2e2e5;
@@ -20,3 +24,7 @@ $r-sm: 10px;
 
 // Largura a partir da qual vira layout de computador
 $desktop: 900px;
+
+// Animações
+$suave: cubic-bezier(0.2, 0.7, 0.2, 1);
+$rapido: 0.15s;

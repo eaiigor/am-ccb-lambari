@@ -19,7 +19,10 @@
 
         <section class="painel">
             <h3>Próximos eventos</h3>
-            <app-evento-item *ngFor="let evento of proximosEventos" [evento]="evento"></app-evento-item>
+            <div class="lista-eventos">
+                <app-evento-item *ngFor="let evento of proximosEventos; let i = index" [evento]="evento"
+                    class="cascata" [style.--i]="i + 1"></app-evento-item>
+            </div>
             <p class="vazio" *ngIf="poucosEventos">As datas de {{ anoSeguinte }} ainda não foram publicadas.</p>
         </section>
     </div>

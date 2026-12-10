@@ -11,7 +11,7 @@
     <span *ngFor="let d of diasDaSemana">{{ d }}</span>
 </div>
 
-<div class="dias">
+<div class="dias" *ngFor="let k of chaveMes" [ngClass]="direcao ? 'entra-' + direcao : ''">
     <span *ngFor="let v of vaziosAntes"></span>
     <button *ngFor="let dia of dias" class="dia" [class.tem]="dia.eventos.length" [class.passado]="dia.passado"
         [class.hoje]="dia.hoje" [class.sel]="ehSelecionado(dia)" [attr.aria-label]="rotuloDia(dia)"
@@ -27,10 +27,12 @@
     <span><i class="m m-reuniao"></i>Reunião</span>
 </div>
 
-<div class="dia-titulo">{{ tituloDia }}</div>
-<ng-container *ngIf="eventosSelecionados.length; else semEventos">
-    <app-evento-item *ngFor="let e of eventosSelecionados" [evento]="e" modo="hora"></app-evento-item>
-</ng-container>
-<ng-template #semEventos>
-    <p class="vazio">Nenhum evento neste dia. Toque num dia marcado para ver os ensaios.</p>
-</ng-template>
+<div class="dia-detalhe" *ngFor="let k of chaveDia">
+    <div class="dia-titulo">{{ tituloDia }}</div>
+    <div class="lista-eventos" *ngIf="eventosSelecionados.length; else semEventos">
+        <app-evento-item *ngFor="let e of eventosSelecionados" [evento]="e" modo="hora"></app-evento-item>
+    </div>
+    <ng-template #semEventos>
+        <p class="vazio">Nenhum evento neste dia. Toque num dia marcado para ver os ensaios.</p>
+    </ng-template>
+</div>

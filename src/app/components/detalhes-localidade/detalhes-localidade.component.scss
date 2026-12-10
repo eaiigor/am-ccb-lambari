@@ -23,8 +23,10 @@
         line-height: 1.1;
     }
 
+    // igual aos cards: sem a "caixinha" clara (o regional continua com fundo escuro)
     .tipo:not(.t-regional) {
-        background: #fff;
+        background: none;
+        padding: 0;
     }
 }
 

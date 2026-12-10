@@ -28,6 +28,11 @@
         width: 40px;
         height: 40px;
         object-fit: contain;
+        transition: transform 0.3s $suave;
+    }
+
+    &:hover img {
+        transform: rotate(-4deg) scale(1.05);
     }
 
     b {
@@ -53,14 +58,14 @@
         border-radius: 999px;
         font-weight: 600;
         color: $grafite;
-        transition: background-color 0.15s;
+        transition: background-color 0.2s, color 0.2s;
 
         &:hover {
             background: $fundo;
         }
 
         &.on {
-            background: $tinta;
+            background: $fundo-escuro;
             color: #fff;
         }
     }
@@ -86,14 +91,36 @@
         color: $cinza;
         padding: 4px 0;
 
-        i {
+        transition: color 0.2s;
+
+        i,
+        .icone-igreja {
             display: block;
             font-size: 1.5rem;
             line-height: 1.2;
+            transition: transform 0.25s $suave;
+        }
+
+        // o svg ocupa o mesmo espaço que os ícones de fonte (1.5rem com altura de linha 1.2)
+        .icone-igreja {
+            width: 1.5rem;
+            height: 1.8rem;
+            padding: 0.15rem 0;
+            margin: 0 auto;
+        }
+
+        &:active i,
+        &:active .icone-igreja {
+            transform: scale(0.85);
         }
 
         &.on {
             color: $tinta;
+
+            i,
+            .icone-igreja {
+                transform: translateY(-2px);
+            }
         }
     }
 }

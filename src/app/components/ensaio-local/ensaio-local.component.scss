@@ -18,11 +18,16 @@
     font-weight: 700;
     font-size: 0.9rem;
     color: $grafite;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform $rapido;
+
+    &:active {
+        transform: scale(0.95);
+    }
 
     &.on {
-        background: $tinta;
+        background: $fundo-escuro;
         color: #fff;
-        border-color: $tinta;
+        border-color: $fundo-escuro;
     }
 }
 
@@ -46,16 +51,31 @@
     border-radius: $r-lg;
     overflow: hidden;
     text-decoration: none;
-    transition: box-shadow 0.15s;
+    transition: box-shadow 0.25s, transform 0.25s $suave;
 
     &:hover {
-        box-shadow: 0 0 0 1px $card-evento-borda-hover;
+        box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.35);
+    }
+
+    &:active {
+        transform: scale(0.98);
     }
 
     img {
         width: 100%;
         aspect-ratio: 4 / 3;
         object-fit: cover;
+        transition: transform 0.4s $suave;
+    }
+
+    @media (hover: hover) {
+        &:hover {
+            transform: translateY(-3px);
+
+            img {
+                transform: scale(1.05);
+            }
+        }
     }
 
     div {

@@ -22,6 +22,11 @@ export class EventoItemComponent {
     return this.evento.tipo === 'reuniao' ? this.evento.nomeEvento : this.evento.nomeLocalidade;
   }
 
+  /** "segunda", "terça"... (sem o "-feira", para caber no celular) */
+  get diaDaSemana(): string {
+    return this.evento.dataEvento.toLocaleDateString('pt-BR', { weekday: 'long' }).replace('-feira', '');
+  }
+
   get subtituloHora(): string {
     return this.evento.tipo === 'reuniao' ? this.evento.nomeLocalidade : this.evento.cidade;
   }

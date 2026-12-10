@@ -10,7 +10,7 @@
     <div class="txt">
         <span class="tipo" [ngClass]="'t-' + evento.tipo">{{ rotulo }}</span>
         <b>{{ titulo }}</b>
-        <span *ngIf="modo === 'data'">{{ evento.dataEvento | date:'EEEE' }} às {{ evento.dataEvento | date:'HH:mm' }}</span>
+        <span *ngIf="modo === 'data'">{{ diaDaSemana }} às {{ evento.dataEvento | date:'HH:mm' }}</span>
         <span *ngIf="modo === 'hora'">{{ subtituloHora }}</span>
     </div>
 

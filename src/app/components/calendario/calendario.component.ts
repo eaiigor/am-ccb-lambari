@@ -25,6 +25,8 @@ export class CalendarioComponent implements OnChanges {
   readonly hoje = inicioDoDia(new Date());
 
   mes = new Date(this.hoje.getFullYear(), this.hoje.getMonth(), 1);
+  /** Lado de onde o mês novo entra na animação */
+  direcao: 'direita' | 'esquerda' | '' = '';
   selecionado: Date = this.hoje;
   vaziosAntes: number[] = [];
   dias: DiaCalendario[] = [];
@@ -60,11 +62,14 @@ export class CalendarioComponent implements OnChanges {
   }
 
   mudarMes(delta: number): void {
+    this.direcao = delta > 0 ? 'direita' : 'esquerda';
     this.mes = new Date(this.mes.getFullYear(), this.mes.getMonth() + delta, 1);
     this.montarMes();
   }
 
   irParaHoje(): void {
+    const destino = new Date(this.hoje.getFullYear(), this.hoje.getMonth(), 1);
+    if (destino.getTime() !== this.mes.getTime()) this.direcao = destino > this.mes ? 'direita' : 'esquerda';
     this.mes = new Date(this.hoje.getFullYear(), this.hoje.getMonth(), 1);
     this.selecionado = this.hoje;
     this.montarMes();
@@ -81,6 +86,16 @@ export class CalendarioComponent implements OnChanges {
   rotuloDia(dia: DiaCalendario): string {
     const data = dia.data.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' });
     return dia.eventos.length ? `${data}, ${dia.eventos.length} evento(s)` : data;
+  }
+
+  /** Muda quando o mês muda: recria a grade para a animação rodar de novo */
+  get chaveMes(): string[] {
+    return [`${this.mes.getFullYear()}-${this.mes.getMonth()}`];
+  }
+
+  /** Muda quando o dia selecionado muda: recria a lista para a animação rodar de novo */
+  get chaveDia(): string[] {
+    return [this.chave(this.selecionado)];
   }
 
   private montarMes(): void {

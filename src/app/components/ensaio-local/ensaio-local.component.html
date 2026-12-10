@@ -6,8 +6,10 @@
             [attr.aria-pressed]="cidade === filtro" (click)="filtro = cidade">{{ cidade }}</button>
     </div>
 
-    <div class="grade">
-        <a *ngFor="let igreja of igrejasFiltradas" class="igreja" [routerLink]="['/detalhes-localidade', igreja.id]">
+    <!-- a grade é recriada ao trocar o filtro, para as fotos entrarem em cascata de novo -->
+    <div class="grade" *ngFor="let k of [filtro]">
+        <a *ngFor="let igreja of igrejasFiltradas; let i = index" class="igreja cascata" [style.--i]="i"
+            [routerLink]="['/detalhes-localidade', igreja.id]">
             <img [src]="igreja.img" alt="" loading="lazy">
             <div>
                 <b>{{ igreja.nome }}</b>

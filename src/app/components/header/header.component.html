@@ -1,7 +1,7 @@
 <header class="topo">
     <div class="topo-in">
         <a routerLink="/" class="marca" aria-label="Agenda Musical, página inicial">
-            <img src="assets/ccb.jpg" alt="">
+            <img src="assets/ccb.png" alt="">
             <span>
                 <b>Agenda Musical</b>
                 <small>Setor Lambari · MG</small>
@@ -16,6 +16,14 @@
 
 <nav class="abas" aria-label="Menu principal">
     <a *ngFor="let item of itens" [routerLink]="item.rota" [class.on]="ativo === item.chave">
-        <i class="mdi" [ngClass]="item.icone"></i>{{ item.curto }}
+        <!-- Ícone próprio da igreja (sem cruz), no mesmo estilo de traço dos outros -->
+        <svg *ngIf="item.chave === 'igrejas'; else iconeMdi" class="icone-igreja" viewBox="0 0 24 24" aria-hidden="true"
+            fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M2.5 20V13.5L5.5 11.5V10L12 4.5L18.5 10V11.5L21.5 13.5V20Z" />
+            <path d="M5.5 11.5V20M18.5 11.5V20" />
+            <path d="M10 20V16.8a2 2 0 0 1 4 0V20" />
+            <path d="M9.8 10.6H14.2" />
+        </svg>
+        <ng-template #iconeMdi><i class="mdi" [ngClass]="item.icone"></i></ng-template>{{ item.curto }}
     </a>
 </nav>

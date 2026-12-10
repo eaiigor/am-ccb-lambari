@@ -13,8 +13,8 @@ type Aba = 'agenda' | 'igrejas' | 'regional' | 'reunioes';
 export class HeaderComponent {
 
   itens: { chave: Aba, titulo: string, curto: string, icone: string, rota: string }[] = [
-    { chave: 'agenda', titulo: 'Agenda', curto: 'Agenda', icone: 'mdi-calendar-month-outline', rota: '/' },
-    { chave: 'igrejas', titulo: 'Ensaios locais', curto: 'Igrejas', icone: 'mdi-church-outline', rota: '/ensaio-local' },
+    { chave: 'agenda', titulo: 'Agenda', curto: 'Agenda', icone: 'mdi-calendar-outline', rota: '/' },
+    { chave: 'igrejas', titulo: 'Ensaios locais', curto: 'Igrejas', icone: '', rota: '/ensaio-local' },
     { chave: 'regional', titulo: 'Ensaio regional', curto: 'Regional', icone: 'mdi-account-group-outline', rota: `/detalhes-localidade/${ID_ENSAIO_REGIONAL}` },
     { chave: 'reunioes', titulo: 'Reuniões', curto: 'Reuniões', icone: 'mdi-account-music-outline', rota: '/reunioes-musicais' },
   ];
