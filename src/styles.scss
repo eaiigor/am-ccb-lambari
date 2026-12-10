@@ -1,46 +1,168 @@
 @import 'styles/cores.scss';
 
-
-* {
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
 body {
-    font-weight: 400;
-    font-family: "Nunito", sans-serif;
-    background-color: $secondary-color;
-    font-style: normal;
-    font-optical-sizing: auto;
-    color: $text-color;
+    font-family: $sans;
+    background: $fundo;
+    color: $tinta;
+    -webkit-font-smoothing: antialiased;
+    // espaço para a barra de abas fixa no celular
+    padding-bottom: 84px;
+
+    @media (min-width: $desktop) {
+        padding-bottom: 0;
+    }
 }
 
-.card {
-    border: none;
-    border-radius: 16px;
-    -webkit-box-shadow: -2px 0px 27px -9px rgba(0, 0, 0, 0.41);
-    -moz-box-shadow: -2px 0px 27px -9px rgba(0, 0, 0, 0.41);
-    box-shadow: -2px 0px 27px -9px rgba(0, 0, 0, 0.41)
-}
-
-.c-title {
-    color: #AAAAAB;
-    font-size: 2.25rem;
-    margin-bottom: 20px;
-}
-
-.card-title {
-    font-size: 1.35rem;
-}
-
-.p-out-card {
-    padding: 3rem 10rem;
-}
-
-.p-card {
-    padding: 4rem;
-}
-
-.cursor-p {
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
     cursor: pointer;
+}
+
+a {
+    color: inherit;
+}
+
+img {
+    display: block;
+}
+
+:focus-visible {
+    outline: 2px solid $tinta;
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+h1,
+h2,
+h3 {
+    font-family: $serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+// ---------- blocos compartilhados ----------
+
+.conteudo {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.pagina-titulo {
+    font-size: 1.9rem;
+    margin: 8px 0 18px;
+}
+
+.painel {
+    background: $papel;
+    border: 1px solid $linha;
+    border-radius: $r-lg;
+    padding: 18px;
+
+    h3 {
+        font-size: 1.2rem;
+        margin-bottom: 12px;
+    }
+}
+
+.vazio {
+    color: $cinza;
+    font-size: 0.92rem;
+    padding: 10px 4px;
+}
+
+// etiqueta do tipo de evento
+.tipo {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: $fundo;
+    color: $grafite;
+    margin-bottom: 3px;
+
+    &.t-regional {
+        background: $tinta;
+        color: #fff;
+    }
+}
+
+// etiquetas de datas (detalhes e reuniões)
+.datas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.dt {
+    border: 1px solid $linha;
+    background: #fff;
+    border-radius: $r-sm;
+    padding: 8px 12px;
+    text-align: center;
+    min-width: 76px;
+
+    b {
+        font-family: $serif;
+        font-size: 1.3rem;
+        display: block;
+        line-height: 1;
+    }
+
+    span {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: $cinza;
+    }
+
+    &.passou {
+        opacity: 0.4;
+    }
+
+    &.prox {
+        background: $tinta;
+        border-color: $tinta;
+        color: #fff;
+
+        span {
+            color: rgba(255, 255, 255, 0.75);
+        }
+    }
+}
+
+.btn-escuro {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: $tinta;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .pagina {
+        animation: entra 0.25s ease-out;
+    }
+
+    @keyframes entra {
+        from {
+            opacity: 0;
+            transform: translateY(6px);
+        }
+    }
 }

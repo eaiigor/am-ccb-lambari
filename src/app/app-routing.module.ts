@@ -10,10 +10,11 @@ const routes: Routes = [
   { path: 'reunioes-musicais', component: ReunioesMusicaisComponent },
   { path: 'ensaio-local', component: EnsaioLocalComponent },
   { path: 'detalhes-localidade/:id', component: DetalhesLocalidadeComponent },
+  { path: '**', redirectTo: '' },
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes, { onSameUrlNavigation: 'reload' })],
+  imports: [RouterModule.forRoot(routes, { onSameUrlNavigation: 'reload', scrollPositionRestoration: 'top' })],
   exports: [RouterModule]
 })
 export class AppRoutingModule { }

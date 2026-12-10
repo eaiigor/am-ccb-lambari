@@ -1,0 +1,36 @@
+<div class="cal-topo">
+    <button class="redondo" (click)="mudarMes(-1)" aria-label="Mês anterior"><i class="mdi mdi-chevron-left"></i></button>
+    <h3>{{ tituloMes }}</h3>
+    <div class="cal-acoes">
+        <button class="hoje-btn" (click)="irParaHoje()">Hoje</button>
+        <button class="redondo" (click)="mudarMes(1)" aria-label="Próximo mês"><i class="mdi mdi-chevron-right"></i></button>
+    </div>
+</div>
+
+<div class="semana" aria-hidden="true">
+    <span *ngFor="let d of diasDaSemana">{{ d }}</span>
+</div>
+
+<div class="dias">
+    <span *ngFor="let v of vaziosAntes"></span>
+    <button *ngFor="let dia of dias" class="dia" [class.tem]="dia.eventos.length" [class.passado]="dia.passado"
+        [class.hoje]="dia.hoje" [class.sel]="ehSelecionado(dia)" [attr.aria-label]="rotuloDia(dia)"
+        [attr.aria-pressed]="ehSelecionado(dia)" (click)="selecionar(dia)">
+        {{ dia.data.getDate() }}
+        <span class="marcas"><i *ngFor="let t of dia.tipos" class="m" [ngClass]="'m-' + t"></i></span>
+    </button>
+</div>
+
+<div class="legenda">
+    <span><i class="m m-local"></i>Ensaio local</span>
+    <span><i class="m m-regional"></i>Ensaio regional</span>
+    <span><i class="m m-reuniao"></i>Reunião</span>
+</div>
+
+<div class="dia-titulo">{{ tituloDia }}</div>
+<ng-container *ngIf="eventosSelecionados.length; else semEventos">
+    <app-evento-item *ngFor="let e of eventosSelecionados" [evento]="e" modo="hora"></app-evento-item>
+</ng-container>
+<ng-template #semEventos>
+    <p class="vazio">Nenhum evento neste dia. Toque num dia marcado para ver os ensaios.</p>
+</ng-template>

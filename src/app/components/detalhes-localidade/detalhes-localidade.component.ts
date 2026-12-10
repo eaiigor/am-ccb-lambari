@@ -1,7 +1,7 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { EventoService } from 'src/app/service/eventos.service';
+import { Component, OnInit } from '@angular/core';
+import { Location } from '@angular/common';
+import { ActivatedRoute, Router } from '@angular/router';
+import { EventoService, inicioDoDia } from 'src/app/service/eventos.service';
 import { EventosData } from 'src/app/interfaces/eventosData.model';
 
 @Component({
@@ -9,48 +9,41 @@ import { EventosData } from 'src/app/interfaces/eventosData.model';
   templateUrl: './detalhes-localidade.component.html',
   styleUrls: ['./detalhes-localidade.component.scss']
 })
-export class DetalhesLocalidadeComponent implements OnInit, OnDestroy {
+export class DetalhesLocalidadeComponent implements OnInit {
 
   evento: EventosData | undefined;
-  safeIframerUrl: SafeResourceUrl | undefined;
-  responsividade: boolean = false;
-  paddingSize: number = 3;
-  currentDate: Date = new Date();
+  datas: Date[] = [];
+  proximaData: Date | undefined;
+  mapaUrl = '';
+  regional = false;
+  readonly hoje = inicioDoDia(new Date());
 
   constructor(
     private route: ActivatedRoute,
+    private router: Router,
+    private location: Location,
     private eventoService: EventoService,
-    private sanitizer: DomSanitizer,
   ) { }
 
   ngOnInit(): void {
     this.route.params.subscribe(params => {
-      const idEvento = params['id'];
-      if (idEvento) {
-        this.evento = this.eventoService.receberEventoPorId(parseInt(idEvento, 10));
-        this.safeIframerUrl = this.getSafeTrailerUrl(this.evento?.iframeMaps || '');
-      }
+      this.evento = this.eventoService.receberEventoPorId(Number(params['id']));
+      if (!this.evento) return;
+
+      this.datas = this.evento.diasDeEvento.map(d => new Date(d)).sort((a, b) => a.getTime() - b.getTime());
+      this.proximaData = this.datas.find(d => d >= this.hoje);
+      this.mapaUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(this.evento.endereco);
+      this.regional = this.eventoService.tipoDoEvento(this.evento) === 'regional';
     });
-
-    this.checkScreenSize();
-    window.addEventListener('resize', this.checkScreenSize);
   }
 
-  getSafeTrailerUrl(safeLink: string): SafeResourceUrl {
-    return this.sanitizer.bypassSecurityTrustResourceUrl(safeLink);
+  telefone(contato: string): string {
+    return 'tel:' + contato.replace(/\D/g, '');
   }
 
-  checkScreenSize = () => {
-    const screenWidth = window.innerWidth;
-    this.responsividade = screenWidth >= 1052;
-    this.paddingSize = this.responsividade ? 5 : 3;
-  }
-
-  parseDate(dateString: string): Date {
-    return new Date(dateString);
-  }
-
-  ngOnDestroy(): void {
-    window.removeEventListener('resize', this.checkScreenSize);
+  voltar(): void {
+    // Se a pessoa abriu o link direto, não há para onde voltar: vai para a agenda
+    if (window.history.length > 1) this.location.back();
+    else this.router.navigate(['/']);
   }
 }

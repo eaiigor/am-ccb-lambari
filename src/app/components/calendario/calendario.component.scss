@@ -1,0 +1,148 @@
+@import '/src/styles/cores.scss';
+
+:host {
+    display: block;
+}
+
+.cal-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+
+    h3 {
+        margin: 0;
+    }
+}
+
+.cal-acoes {
+    display: flex;
+    gap: 4px;
+}
+
+.redondo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 1.4rem;
+    color: $grafite;
+
+    &:hover {
+        background: $fundo;
+    }
+}
+
+.hoje-btn {
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0 12px;
+    border: 1px solid $linha;
+    border-radius: 999px;
+
+    &:hover {
+        background: $fundo;
+    }
+}
+
+.semana,
+.dias {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+}
+
+.semana span {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: $cinza;
+    padding: 6px 0;
+}
+
+.dia {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    max-width: 56px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    border-radius: 50%;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: default;
+
+    &.passado {
+        color: #b8b8bc;
+    }
+
+    &.hoje {
+        box-shadow: inset 0 0 0 1.5px $tinta;
+    }
+
+    &.tem {
+        font-weight: 800;
+        cursor: pointer;
+
+        &:hover {
+            background: $fundo;
+        }
+    }
+
+    &.sel,
+    &.sel:hover {
+        background: $tinta;
+        color: #fff;
+    }
+}
+
+.marcas {
+    display: flex;
+    gap: 3px;
+    height: 6px;
+}
+
+// marca de cada tipo: bolinha = local, losango = regional, anel = reunião
+.m {
+    display: inline-block;
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+
+    &.m-regional {
+        border-radius: 1px;
+        transform: rotate(45deg) scale(0.9);
+    }
+
+    &.m-reuniao {
+        background: none;
+        box-shadow: inset 0 0 0 1.5px currentColor;
+    }
+}
+
+.legenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid $linha;
+    font-size: 0.78rem;
+    color: $grafite;
+
+    span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+}
+
+.dia-titulo {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: $grafite;
+    margin: 16px 0 8px;
+}

@@ -1,0 +1,74 @@
+@import '/src/styles/cores.scss';
+
+:host {
+    display: block;
+}
+
+:host + :host {
+    margin-top: 8px;
+}
+
+.ev {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px;
+    border-radius: $r-md;
+    text-decoration: none;
+    background: $card-evento;
+    transition: background-color 0.15s, box-shadow 0.15s;
+
+    &:hover {
+        background: $card-evento-hover;
+        box-shadow: inset 0 0 0 1px $card-evento-borda-hover;
+    }
+}
+
+.quando {
+    min-width: 52px;
+    text-align: center;
+
+    b {
+        font-family: $serif;
+        font-size: 1.7rem;
+        line-height: 1;
+        display: block;
+
+        &.hora {
+            font-size: 1.25rem;
+        }
+    }
+
+    span {
+        font-size: 0.72rem;
+        font-weight: 800;
+        color: $cinza;
+    }
+}
+
+.txt {
+    flex: 1;
+    min-width: 0;
+
+    b {
+        display: block;
+        font-size: 1rem;
+    }
+
+    > span:not(.tipo) {
+        font-size: 0.85rem;
+        color: $grafite;
+    }
+
+    .tipo:not(.t-regional) {
+        background: #fff;
+    }
+}
+
+img {
+    width: 52px;
+    height: 52px;
+    border-radius: $r-sm;
+    object-fit: cover;
+    flex: none;
+}

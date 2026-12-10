@@ -1,6 +1,22 @@
-$primary-color: #ededed;
-$secondary-color: #f9f9f9;
-$tertiary-color: #fff;
+// Paleta: branco, cinzas e o preto do logo da CCB
+$papel: #ffffff;
+$fundo: #f1f1f2;
+$tinta: #1d1d1f;
+$grafite: #48484a;
+$cinza: #86868b;
+$linha: #e2e2e5;
 
-$text-color: #606060;
-$text-details: #555555
+// Cards de evento
+$card-evento: #f7f7f8;
+$card-evento-hover: #ececee;
+$card-evento-borda-hover: #dcdce0;
+
+$serif: "Source Serif 4", Georgia, serif;
+$sans: "Nunito", system-ui, sans-serif;
+
+$r-lg: 20px;
+$r-md: 14px;
+$r-sm: 10px;
+
+// Largura a partir da qual vira layout de computador
+$desktop: 900px;

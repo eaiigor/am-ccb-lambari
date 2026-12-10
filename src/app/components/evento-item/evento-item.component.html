@@ -1,0 +1,18 @@
+<a class="ev" [routerLink]="['/detalhes-localidade', evento.idIgreja]">
+    <div class="quando">
+        <ng-container *ngIf="modo === 'data'; else soHora">
+            <b>{{ evento.dataEvento | date:'d' }}</b>
+            <span>{{ evento.dataEvento | mesCurto }}</span>
+        </ng-container>
+        <ng-template #soHora><b class="hora">{{ evento.dataEvento | date:'HH:mm' }}</b></ng-template>
+    </div>
+
+    <div class="txt">
+        <span class="tipo" [ngClass]="'t-' + evento.tipo">{{ rotulo }}</span>
+        <b>{{ titulo }}</b>
+        <span *ngIf="modo === 'data'">{{ evento.dataEvento | date:'EEEE' }} às {{ evento.dataEvento | date:'HH:mm' }}</span>
+        <span *ngIf="modo === 'hora'">{{ subtituloHora }}</span>
+    </div>
+
+    <img [src]="evento.imgIgreja" alt="" loading="lazy">
+</a>

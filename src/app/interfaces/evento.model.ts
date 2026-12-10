@@ -1,11 +1,12 @@
+export type TipoEvento = 'local' | 'regional' | 'reuniao';
+
+/** Uma ocorrência (data) de um evento cadastrado em events.data.ts */
 export interface Evento {
-    id: number,
+    idIgreja: number,
     nomeEvento: string,
     nomeLocalidade: string,
+    cidade: string,
     dataEvento: Date,
     imgIgreja: string,
-    idIgreja: number,
-    encarregadoLocal?: string,
-    encarregadoRegional: string,
-    contatoLocal: string
+    tipo: TipoEvento
 }

@@ -1,58 +1,31 @@
-import { Component, OnInit } from '@angular/core';
-import { Router, ActivatedRoute } from '@angular/router';
-import { EventosData } from 'src/app/interfaces/eventosData.model';
-import { EventoService } from 'src/app/service/eventos.service';
+import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+
+export const ID_ENSAIO_REGIONAL = 17;
+
+type Aba = 'agenda' | 'igrejas' | 'regional' | 'reunioes';
 
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss']
 })
-export class HeaderComponent implements OnInit {
+export class HeaderComponent {
 
-  eventosData: EventosData[] = [];
+  itens: { chave: Aba, titulo: string, curto: string, icone: string, rota: string }[] = [
+    { chave: 'agenda', titulo: 'Agenda', curto: 'Agenda', icone: 'mdi-calendar-month-outline', rota: '/' },
+    { chave: 'igrejas', titulo: 'Ensaios locais', curto: 'Igrejas', icone: 'mdi-church-outline', rota: '/ensaio-local' },
+    { chave: 'regional', titulo: 'Ensaio regional', curto: 'Regional', icone: 'mdi-account-group-outline', rota: `/detalhes-localidade/${ID_ENSAIO_REGIONAL}` },
+    { chave: 'reunioes', titulo: 'Reuniões', curto: 'Reuniões', icone: 'mdi-account-music-outline', rota: '/reunioes-musicais' },
+  ];
 
-  constructor(
-    private router: Router,
-    private activatedRoute: ActivatedRoute,
-    private eventoService: EventoService,
-  ) { }
+  constructor(private router: Router) { }
 
-  ngOnInit(): void {
-    this.carregar();
-    this.activatedRoute.params.subscribe(params => {
-      const id = params['id'];
-      if (id) {
-        this.irParaDetalhes(id);
-      }
-    });
-  }
-
-  carregar(): void {
-    this.eventosData = this.eventoService.receberTodosEventos();
-  }
-
-  irParaDetalhes(idLocalidade: number): void {
-    this.router.navigate([`/detalhes-localidade/${idLocalidade}`]);
-  }
-
-  irParaTela(rota: string): void {
-    this.router.navigate([rota]);
-  }
-
-  irParaCalendarioMusical(): void {
-    const elemento = document.getElementById('calendario-musical');
-    if (elemento) {
-      elemento.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-
-  fecharMenu(): void {
-    const navbarToggler = document.querySelector('.navbar-toggler') as HTMLElement;
-    const navbarSupportedContent = document.querySelector('#navbarSupportedContent') as HTMLElement;
-
-    if (navbarToggler && navbarSupportedContent.classList.contains('show')) {
-      navbarToggler.click();
-    }
+  get ativo(): Aba {
+    const url = this.router.url.split(/[?#]/)[0];
+    if (url === `/detalhes-localidade/${ID_ENSAIO_REGIONAL}`) return 'regional';
+    if (url.startsWith('/detalhes-localidade') || url.startsWith('/ensaio-local')) return 'igrejas';
+    if (url.startsWith('/reunioes-musicais')) return 'reunioes';
+    return 'agenda';
   }
 }

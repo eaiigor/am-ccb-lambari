@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { Igreja } from 'src/app/interfaces/igrejas.model';
 import { EventoService } from 'src/app/service/eventos.service';
 
+const TODAS = 'Todas';
+
 @Component({
   selector: 'app-ensaio-local',
   templateUrl: './ensaio-local.component.html',
@@ -9,42 +11,26 @@ import { EventoService } from 'src/app/service/eventos.service';
 })
 export class EnsaioLocalComponent implements OnInit {
 
-  igrejasGeral: Igreja[] = [];
+  igrejas: Igreja[] = [];
+  cidades: string[] = [];
+  filtro = TODAS;
+  /** Próxima data de ensaio de cada igreja (pelo id) */
+  proximaData = new Map<number, Date>();
 
-  igrejasLambari: Igreja[] = [];
-  igrejasJesuania: Igreja[] = [];
-  igrejasOlimpio: Igreja[] = [];
-
-  constructor(
-    private eventoService: EventoService,
-  ) { }
+  constructor(private eventoService: EventoService) { }
 
   ngOnInit(): void {
-    this.carregar();
-  }
+    this.igrejas = this.eventoService.receberIgrejas();
+    this.cidades = [TODAS, ...new Set(this.igrejas.map(i => i.cidade))];
 
-  carregar(): void {
-    this.igrejasGeral = this.eventoService.receberIgrejas();
-    this.separarPorCidade(this.igrejasGeral);
-  }
-
-  separarPorCidade(igrejas: Igreja[]): void {
-    for (const igreja of igrejas) {
-      switch (igreja.idCidade) {
-        case 1: // idCidade de Lambari
-          this.igrejasLambari.push(igreja);
-          break;
-        case 2: // idCidade de Jesuânia
-          this.igrejasJesuania.push(igreja);
-          break;
-        case 3: // idCidade de Olímpio de Noronha
-          this.igrejasOlimpio.push(igreja);
-          break;
+    for (const o of this.eventoService.receberProximasOcorrencias()) {
+      if (o.tipo === 'local' && !this.proximaData.has(o.idIgreja)) {
+        this.proximaData.set(o.idIgreja, o.dataEvento);
       }
     }
   }
 
-  irParaDetalhes(idLocalidade: number): void {
-    window.location.replace(`/detalhes-localidade/${idLocalidade}`);
+  get igrejasFiltradas(): Igreja[] {
+    return this.filtro === TODAS ? this.igrejas : this.igrejas.filter(i => i.cidade === this.filtro);
   }
 }

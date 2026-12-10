@@ -1,60 +1,51 @@
-<div class="container" [class]="'p-' + paddingSize">
-    <div class="card w-100 p-4" style="min-height: 46rem;">
-        <div class="row mb-5">
-            <div class="col-12 col-md-6 d-flex justify-content-center mb-3 mb-md-0">
-                <img [src]="evento?.imgIgreja" [alt]="evento?.localidade" class="img-fluid evento-image">
+<div class="conteudo pagina">
+    <button class="voltar" (click)="voltar()"><i class="mdi mdi-chevron-left"></i>Voltar</button>
+
+    <div class="det" *ngIf="evento; else naoEncontrado">
+        <img class="det-foto" [src]="evento.imgIgreja" [alt]="evento.localidade">
+
+        <div>
+            <span class="tipo" [class.t-regional]="regional">{{ evento.nome }}</span>
+            <h1>{{ evento.localidade }}</h1>
+            <p class="cidade">{{ evento.cidade }}</p>
+
+            <ul class="info">
+                <li *ngIf="evento.encarregadoLocal">
+                    <i class="mdi mdi-account-tie-outline"></i>
+                    <div><small>Encarregado local</small>{{ evento.encarregadoLocal }}</div>
+                </li>
+                <li>
+                    <i class="mdi mdi-account-tie"></i>
+                    <div><small>Encarregado regional</small>{{ evento.encarregadoRegional }}</div>
+                </li>
+                <li *ngIf="evento.contatoLocal">
+                    <i class="mdi mdi-phone"></i>
+                    <div><small>Contato</small><a [href]="telefone(evento.contatoLocal)">{{ evento.contatoLocal }}</a></div>
+                </li>
+                <li>
+                    <i class="mdi mdi-map-marker-outline"></i>
+                    <div><small>Endereço</small>{{ evento.endereco }}</div>
+                </li>
+            </ul>
+
+            <div class="regra" *ngIf="evento.diasEmFrase">
+                <i class="mdi mdi-calendar-sync-outline"></i> {{ evento.diasEmFrase }}
             </div>
 
-            <div class="col-12 col-md-6 d-flex justify-content-center">
-                <div class="d-flex flex-column justify-content-center align-items-start gap-5">
-                    <div class="bl">
-                        <h1 class="title-details">{{ evento?.localidade }}</h1>
-                        <h5 class="sub-title-details">Cidade: {{ evento?.cidade }}</h5>
-                    </div>
-
-                    <div>
-                        <div *ngIf="evento?.encarregadoLocal">
-                            <i class="mdi mdi-account-tie-outline fs-22"></i><span class="informations"> Encarregado
-                                local: {{ evento?.encarregadoLocal }}</span>
-                        </div>
-                        <div>
-                            <i class="mdi mdi-account-tie fs-22"></i><span class="informations"> Encarregado regional:
-                                {{ evento?.encarregadoRegional }}</span>
-                        </div>
-                        <div>
-                            <i class="mdi mdi-phone fs-22"></i><span class="informations"> Contato local: {{
-                                evento?.contatoLocal }}</span>
-                        </div>
-                        <div>
-                            <i class="mdi mdi-map-marker" style="font-size: 20px;"></i><span class="informations">
-                                Endereço: {{
-                                evento?.endereco }}</span>
-                        </div>
-                    </div>
-
-                    <div>
-                        <div>
-                            <span class="informations">{{ evento?.diasEmFrase }}</span>
-                        </div>
-
-                        <div class="grid-container mt-3">
-                            <div class="grid-item" *ngFor="let data of evento?.diasDeEvento"
-                                [ngClass]="{'evento-passado': parseDate(data) < currentDate}">
-                                <div>{{ data | date:'dd/MM/yyyy HH:mm' }}</div>
-                            </div>
-                        </div>
-                    </div>
+            <div class="datas" *ngIf="datas.length">
+                <div *ngFor="let data of datas" class="dt" [class.passou]="data < hoje" [class.prox]="data === proximaData">
+                    <b>{{ data | date:'d' }}</b>
+                    <span>{{ data | mesCurto }}/{{ data | date:'yy' }} · {{ data | date:'HH:mm' }}</span>
                 </div>
             </div>
-        </div>
 
-        <hr class="my-5">
-
-        <div class="row">
-            <div class="col-12 d-flex justify-content-center">
-                <iframe [src]="safeIframerUrl" class="iframe-s" allowfullscreen="" loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade"></iframe>
-            </div>
+            <a class="btn-escuro como-chegar" [href]="mapaUrl" target="_blank" rel="noopener">
+                <i class="mdi mdi-navigation-variant-outline"></i>Como chegar
+            </a>
         </div>
     </div>
+
+    <ng-template #naoEncontrado>
+        <p class="vazio">Local não encontrado. <a routerLink="/ensaio-local">Ver todas as igrejas</a></p>
+    </ng-template>
 </div>

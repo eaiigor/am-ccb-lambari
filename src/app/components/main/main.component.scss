@@ -1,154 +1,65 @@
 @import '/src/styles/cores.scss';
 
-.py-7 {
-    padding: 4.2rem 0 10rem 0;
-}
-
-.h1-title {
-    font-size: 5rem;
-}
-
-.h2-title {
-    font-size: 1.8rem;
-}
-
-.h4-title {
-    margin-top: 1rem;
-    font-size: 1.2rem;
-    font-style: italic;
-}
-
-.marquee-section {
-    width: 76vw;
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-}
-
-hr {
-    flex-grow: 1;
-    border: none;
-    height: 1px;
-    background-color: #000;
-}
-
-.comunicationo-text {
-    font-size: 20px;
-    font-weight: 600;
-}
-
-.marquee-text {
-    overflow: hidden;
-    white-space: nowrap;
-    box-sizing: border-box;
-}
-
-.marquee-content {
-    display: inline-block;
-    padding-left: 100%;
-    animation: marquee 36s linear infinite;
-}
-
-@keyframes marquee {
-    0% {
-        transform: translate(0, 0);
-    }
-    100% {
-        transform: translate(-100%, 0);
-    }
-}
-
-.image-card {
-    border-radius: 50%;
-    width: 120px;
-    height: 120px;
-    object-fit: cover;
-    object-position: center;
-}
-
-.cp {
-    cursor: pointer;
-}
-
-.card-e {
-    transition: transform 0.3s ease;
-}
-
-.card-e:hover {
-    transform: scale(1.05);
-}
-
-.mr-30 {
-    margin-right: 30rem;
-}
-
-@media (max-width: 768px) {
-    .marquee-text {
-        font-size: 14px;
-    }
-    .marquee-content {
-        animation-duration: 40s;
-    }
-}
-
-::ng-deep .fc-theme-standard .fc-scrollgrid {
-    border: none;
-}
-
-::ng-deep .fc-theme-standard .fc-scrollgrid tr:last-child td {
-    border-bottom: none;
-}
-
-::ng-deep .fc-theme-standard .fc-scrollgrid tr td:last-child {
-    border-right: none;
-}
-
-::ng-deep .fc-theme-standard .fc-scrollgrid tr th:last-child {
-    border-right: none;
-}
-
-::ng-deep .fc-col-header-cell-cushion {
-    text-decoration: none;
-    color: #000;
-}
-
-::ng-deep .fc .fc-daygrid-day-number {
-    text-decoration: none;
-    color: #000;
-    font-weight: 500;
-    font-size: 25px;
-}
-
-::ng-deep .fc-direction-ltr .fc-button-group>.fc-button {
-    border-radius: 18px;
-    border: 2px solid #e2e2e2;
-    background-color: #fff;
-    color: #acacac;
-}
-
-::ng-deep .fc-direction-ltr .fc-button-group>.fc-button:active {
+.destaque {
+    background: $tinta;
     color: #fff;
+    border-radius: $r-lg;
+    padding: 20px;
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    margin-bottom: 20px;
+    text-decoration: none;
+
+    .data {
+        text-align: center;
+        min-width: 72px;
+        border-right: 1px solid rgba(255, 255, 255, 0.2);
+        padding-right: 18px;
+
+        b {
+            font-family: $serif;
+            font-size: 3.4rem;
+            line-height: 0.9;
+            display: block;
+        }
+
+        span {
+            font-size: 0.85rem;
+            font-weight: 700;
+            opacity: 0.75;
+        }
+    }
+
+    small {
+        font-size: 0.8rem;
+        opacity: 0.7;
+        font-weight: 600;
+    }
+
+    h2 {
+        font-size: 1.4rem;
+        margin: 2px 0 4px;
+    }
+
+    p {
+        opacity: 0.85;
+        font-size: 0.95rem;
+    }
+
+    .seta {
+        margin-left: auto;
+        font-size: 1.6rem;
+        opacity: 0.6;
+    }
 }
 
-::ng-deep .fc .fc-button-primary:not(:disabled).fc-button-active, .fc .fc-button-primary:not(:disabled):active {
-    background-color: #c4c4c4;
-    border: 2px solid #c4c4c4;
-}
+.home {
+    display: grid;
+    gap: 20px;
 
-::ng-deep .fc-direction-ltr .fc-button-group > .fc-button:active {
-    background-color: #fff;
-    border-color: #e2e2e2;
-    color: #c4c4c4;
-}
-
-::ng-deep .fc-direction-ltr .fc-toolbar > * > :not(:first-child) {
-    background-color: #fff;
-    border: 2px solid #e2e2e2;
-    color: #5e5e5e;
-}
-
-::ng-deep .fc-direction-ltr .fc-toolbar > * > :not(:first-child):active {
-    background-color: #fff;
-    border: 2px solid #e2e2e2;
-    color: #5e5e5e;
+    @media (min-width: $desktop) {
+        grid-template-columns: 1.25fr 1fr;
+        align-items: start;
+    }
 }
