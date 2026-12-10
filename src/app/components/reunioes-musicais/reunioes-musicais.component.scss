@@ -1,6 +1,19 @@
 @import '/src/styles/cores.scss';
 
 .reuniao {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    transition: box-shadow 0.25s, transform 0.25s $suave;
+
+    &:hover {
+        box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.35);
+    }
+
+    &:active {
+        transform: scale(0.99);
+    }
+
     background: #fff;
     border: 1px solid $linha;
     border-radius: $r-lg;
@@ -27,4 +40,9 @@
     font-weight: 700;
     margin-bottom: 12px;
     color: $grafite;
+}
+
+.reuniao p.regra {
+    font-weight: 600;
+    font-size: 0.92rem;
 }

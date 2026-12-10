@@ -1,8 +1,6 @@
 import { Injectable } from '@angular/core';
 import { eventsData } from '../data/events.data';
 import { EventosData } from '../interfaces/eventosData.model';
-import { ReuniaoMusical } from '../interfaces/reuniaoMusical.model';
-import { reunioesMusicaisData } from '../data/reunioesMusicais.data';
 import { Igreja } from '../interfaces/igrejas.model';
 import { localidades } from '../data/localidades.data';
 import { Evento, TipoEvento } from '../interfaces/evento.model';
@@ -13,7 +11,6 @@ import { Evento, TipoEvento } from '../interfaces/evento.model';
 export class EventoService {
 
     private eventos: EventosData[] = eventsData;
-    private reunioesMusicais: ReuniaoMusical[] = reunioesMusicaisData;
     private igrejas: Igreja[] = localidades;
 
     receberTodosEventos(): EventosData[] {
@@ -24,8 +21,9 @@ export class EventoService {
         return this.eventos.find(evento => evento.id === id);
     }
 
-    receberReunioesMusicais(): ReuniaoMusical[] {
-        return this.reunioesMusicais;
+    /** Reuniões que têm alguma data (as sem data ainda não foram marcadas) */
+    receberReunioesMusicais(): EventosData[] {
+        return this.eventos.filter(e => this.tipoDoEvento(e) === 'reuniao' && e.diasDeEvento.length);
     }
 
     receberIgrejas(): Igreja[] {

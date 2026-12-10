@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ReuniaoMusical } from 'src/app/interfaces/reuniaoMusical.model';
+import { EventosData } from 'src/app/interfaces/eventosData.model';
 import { EventoService, inicioDoDia } from 'src/app/service/eventos.service';
 
 @Component({
@@ -9,7 +9,7 @@ import { EventoService, inicioDoDia } from 'src/app/service/eventos.service';
 })
 export class ReunioesMusicaisComponent implements OnInit {
 
-  reunioes: (ReuniaoMusical & { datas: Date[] })[] = [];
+  reunioes: (EventosData & { datas: Date[] })[] = [];
   readonly hoje = inicioDoDia(new Date());
 
   constructor(private eventoService: EventoService) { }
@@ -17,7 +17,7 @@ export class ReunioesMusicaisComponent implements OnInit {
   ngOnInit(): void {
     this.reunioes = this.eventoService.receberReunioesMusicais().map(r => ({
       ...r,
-      datas: r.data.map(d => new Date(d)),
+      datas: r.diasDeEvento.map(d => new Date(d)),
     }));
   }
 }

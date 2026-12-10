@@ -1,15 +1,18 @@
 <div class="conteudo pagina">
     <h1 class="pagina-titulo">Reuniões musicais</h1>
 
-    <article class="reuniao" *ngFor="let r of reunioes">
+    <a class="reuniao" *ngFor="let r of reunioes" [routerLink]="['/detalhes-localidade', r.id]">
         <h2>{{ r.nome }}</h2>
         <div class="local"><i class="mdi mdi-map-marker-outline"></i>{{ r.localidade }}</div>
-        <p>{{ r.texto }}</p>
+        <p *ngIf="r.descricao">{{ r.descricao }}</p>
+        <p class="regra" *ngIf="r.diasEmFrase"><i class="mdi mdi-calendar-sync-outline"></i> {{ r.diasEmFrase }}</p>
         <div class="datas">
             <div *ngFor="let data of r.datas" class="dt" [class.passou]="data < hoje">
                 <b>{{ data | date:'d' }}</b>
-                <span>{{ data | mesCurto }} · {{ data | date:'HH:mm' }}</span>
+                <span>{{ data | mesCurto }}/{{ data | date:'yy' }} · {{ data | date:'HH:mm' }}</span>
             </div>
         </div>
-    </article>
+    </a>
+
+    <p class="vazio" *ngIf="!reunioes.length">Nenhuma reunião marcada no momento.</p>
 </div>

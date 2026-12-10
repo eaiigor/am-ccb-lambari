@@ -1,4 +1,6 @@
-export const eventsData = [
+import { EventosData } from '../interfaces/eventosData.model';
+
+export const eventsData: EventosData[] = [
     {
     id: 1,
         nome: "Ensaio Local",
@@ -351,6 +353,7 @@ export const eventsData = [
             "2026-04-20T19:30:00"
         ],
         diasEmFrase: "Datas: 20/04/2026 às 19:30",
+        descricao: "Reunião para todo o setor Lambari, envolvendo toda a parte musical (candidatos, instrutores, encarregados, secretários, assessores, etc).",
         cidade: "Lambari",
         iframeMaps: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3699.7132197480837!2d-45.340406!3d-21.983967!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94cb19b5a2de4b15%3A0xee221907c3ef6766!2sAv.%20Get%C3%BAlio%20Vargas%2C%201083%2C%20Lambari%20-%20MG%2C%2037480-000%2C%20Brasil!5e0!3m2!1spt-BR!2sus!4v1712848662969!5m2!1spt-BR!2sus",
         endereco: "Av. Getúlio Vargas, 1083, Lambari - MG, 37480-000, Brasil",
@@ -383,6 +386,7 @@ export const eventsData = [
             "2026-12-06T14:00:00"
         ],
         diasEmFrase: "1º domingo de jun/dez às 14:00",
+        descricao: "Reunião com todas as organistas para tratar dos assuntos do rodízio, no bairro Campo Belo.",
         cidade: "Lambari",
         iframeMaps: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3699.9046315481287!2d-45.341782!3d-21.976623!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94cb19ae098256d1%3A0x6a82a0cac42f453b!2sAv.%20drJos%C3%A9%20Nicolau%20mileo%2C%202001%2C%20Lambari%20-%20MG%2C%2037480-000%2C%20Brasil!5e0!3m2!1spt-BR!2sus!4v1712848087534!5m2!1spt-BR!2sus",
         endereco: "Av. dr José Nicolau mileo, 2001, Lambari - MG, 37480-000, Brasil",
