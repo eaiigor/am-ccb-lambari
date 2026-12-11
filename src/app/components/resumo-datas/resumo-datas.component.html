@@ -1,0 +1,8 @@
+<div class="resumo" *ngIf="resumo || textoReserva">
+    <i class="mdi mdi-calendar-month-outline" aria-hidden="true"></i>
+    <div *ngIf="resumo; else reserva">
+        <small>Datas de {{ resumo.ano }}</small>
+        <span *ngFor="let linha of resumo.linhas">{{ linha }}</span>
+    </div>
+    <ng-template #reserva><div><span>{{ textoReserva }}</span></div></ng-template>
+</div>

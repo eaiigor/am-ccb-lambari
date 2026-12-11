@@ -15,6 +15,7 @@ import { CalendarioComponent } from './components/calendario/calendario.componen
 import { EventoItemComponent } from './components/evento-item/evento-item.component';
 import { MesCurtoPipe } from './pipes/mes-curto.pipe';
 import { MiniaturaPipe } from './pipes/miniatura.pipe';
+import { ResumoDatasComponent } from './components/resumo-datas/resumo-datas.component';
 
 registerLocaleData(localePt);
 
@@ -30,7 +31,8 @@ registerLocaleData(localePt);
     CalendarioComponent,
     EventoItemComponent,
     MesCurtoPipe,
-    MiniaturaPipe
+    MiniaturaPipe,
+    ResumoDatasComponent
   ],
   imports: [
     BrowserModule,

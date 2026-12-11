@@ -28,9 +28,7 @@
                 </li>
             </ul>
 
-            <div class="regra" *ngIf="evento.diasEmFrase">
-                <i class="mdi mdi-calendar-sync-outline"></i> {{ evento.diasEmFrase }}
-            </div>
+            <app-resumo-datas class="resumo-datas" [diasDeEvento]="evento.diasDeEvento" [textoReserva]="evento.diasEmFrase"></app-resumo-datas>
 
             <div class="datas" *ngIf="datas.length">
                 <div *ngFor="let data of datas" class="dt" [class.passou]="data < hoje" [class.prox]="data === proximaData">

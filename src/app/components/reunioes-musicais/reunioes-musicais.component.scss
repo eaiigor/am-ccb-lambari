@@ -42,7 +42,7 @@
     color: $grafite;
 }
 
-.reuniao p.regra {
-    font-weight: 600;
-    font-size: 0.92rem;
+.resumo-datas {
+    --fundo-resumo: #{$fundo};
+    margin-bottom: 14px;
 }
