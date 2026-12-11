@@ -44,15 +44,37 @@ export function gerarIcs(evento: EventosData, data: Date, link: string): string 
     ].join('\r\n');
 }
 
-export function baixarIcs(conteudo: string, nomeArquivo: string): void {
-    const url = URL.createObjectURL(new Blob([conteudo], { type: 'text/calendar;charset=utf-8' }));
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = nomeArquivo;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+/** iPhone ou iPad (o iPad novo se apresenta como Mac, mas tem tela de toque) */
+export function ehAppleMovel(): boolean {
+    return /iPhone|iPad|iPod/.test(navigator.userAgent)
+        || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+
+/** Link da Agenda do Google com o evento já preenchido: a pessoa só toca em "Salvar" */
+export function linkGoogleAgenda(evento: EventosData, data: Date, link: string): string {
+    const fim = new Date(data.getTime() + DURACAO_HORAS * 3600_000);
+    const params = new URLSearchParams({
+        action: 'TEMPLATE',
+        text: tituloDoEvento(evento),
+        dates: `${icsData(data)}/${icsData(fim)}`,
+        ctz: 'America/Sao_Paulo',
+        location: evento.endereco,
+        details: `${evento.cidade}\n${link}`,
+    });
+    return 'https://calendar.google.com/calendar/render?' + params.toString();
+}
+
+/**
+ * Adiciona o evento na agenda do celular sem baixar arquivo:
+ *  - iPhone: abre a tela "Adicionar ao Calendário" do próprio aparelho
+ *  - Android e computador: abre a Agenda do Google já preenchida
+ */
+export function adicionarNaAgenda(evento: EventosData, data: Date, link: string): void {
+    if (ehAppleMovel()) {
+        window.location.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(gerarIcs(evento, data, link));
+    } else {
+        window.open(linkGoogleAgenda(evento, data, link), '_blank', 'noopener');
+    }
 }
 
 /** "segunda, 14 de dezembro às 19:30" */
@@ -75,9 +97,4 @@ export function linkWhatsApp(evento: EventosData, proximaData: Date | undefined,
         link,
     ].join('\n');
     return 'https://wa.me/?text=' + encodeURIComponent(mensagem);
-}
-
-export function nomeDoArquivo(evento: EventosData): string {
-    const base = tituloDoEvento(evento).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-    return base.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.ics';
 }

@@ -3,7 +3,7 @@ import { Location } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { EventoService, inicioDoDia } from 'src/app/service/eventos.service';
 import { EventosData } from 'src/app/interfaces/eventosData.model';
-import { baixarIcs, gerarIcs, linkWhatsApp, nomeDoArquivo } from 'src/app/service/compartilhar';
+import { adicionarNaAgenda as abrirAgenda, linkWhatsApp } from 'src/app/service/compartilhar';
 
 @Component({
   selector: 'app-detalhes-localidade',
@@ -50,7 +50,7 @@ export class DetalhesLocalidadeComponent implements OnInit {
 
   adicionarNaAgenda(): void {
     if (!this.evento || !this.proximaData) return;
-    baixarIcs(gerarIcs(this.evento, this.proximaData, this.link), nomeDoArquivo(this.evento));
+    abrirAgenda(this.evento, this.proximaData, this.link);
   }
 
   telefone(contato: string): string {
