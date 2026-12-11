@@ -17,7 +17,8 @@ export class ReunioesMusicaisComponent implements OnInit {
   ngOnInit(): void {
     this.reunioes = this.eventoService.receberReunioesMusicais().map(r => ({
       ...r,
-      datas: r.diasDeEvento.map(d => new Date(d)),
+      // só as datas que ainda não passaram
+      datas: r.diasDeEvento.map(d => new Date(d)).filter(d => d >= this.hoje),
     }));
   }
 }

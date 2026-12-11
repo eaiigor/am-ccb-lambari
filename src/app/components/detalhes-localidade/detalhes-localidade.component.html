@@ -31,7 +31,7 @@
             <app-resumo-datas class="resumo-datas" [diasDeEvento]="evento.diasDeEvento" [textoReserva]="evento.diasEmFrase"></app-resumo-datas>
 
             <div class="datas" *ngIf="datas.length">
-                <div *ngFor="let data of datas" class="dt" [class.passou]="data < hoje" [class.prox]="data === proximaData">
+                <div *ngFor="let data of datas" class="dt" [class.prox]="data === proximaData">
                     <b>{{ data | date:'d' }}</b>
                     <span>{{ data | mesCurto }}/{{ data | date:'yy' }} · {{ data | date:'HH:mm' }}</span>
                 </div>

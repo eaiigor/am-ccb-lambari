@@ -6,8 +6,8 @@
         <div class="local"><i class="mdi mdi-map-marker-outline"></i>{{ r.localidade }}</div>
         <p *ngIf="r.descricao">{{ r.descricao }}</p>
         <app-resumo-datas class="resumo-datas" [diasDeEvento]="r.diasDeEvento" [textoReserva]="r.diasEmFrase"></app-resumo-datas>
-        <div class="datas">
-            <div *ngFor="let data of r.datas" class="dt" [class.passou]="data < hoje">
+        <div class="datas" *ngIf="r.datas.length">
+            <div *ngFor="let data of r.datas" class="dt">
                 <b>{{ data | date:'d' }}</b>
                 <span>{{ data | mesCurto }}/{{ data | date:'yy' }} · {{ data | date:'HH:mm' }}</span>
             </div>

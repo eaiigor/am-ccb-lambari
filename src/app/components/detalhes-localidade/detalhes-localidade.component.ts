@@ -5,8 +5,6 @@ import { EventoService, inicioDoDia } from 'src/app/service/eventos.service';
 import { EventosData } from 'src/app/interfaces/eventosData.model';
 import { baixarIcs, gerarIcs, linkWhatsApp, nomeDoArquivo } from 'src/app/service/compartilhar';
 
-const PASSADAS_VISIVEIS = 2;
-
 @Component({
   selector: 'app-detalhes-localidade',
   templateUrl: './detalhes-localidade.component.html',
@@ -33,11 +31,9 @@ export class DetalhesLocalidadeComponent implements OnInit {
       this.evento = this.eventoService.receberEventoPorId(Number(params['id']));
       if (!this.evento) return;
 
-      const todas = this.evento.diasDeEvento.map(d => new Date(d));
-      const passadas = todas.filter(d => d < this.hoje);
-      // as próximas datas + as 2 últimas que já passaram
-      this.datas = [...passadas.slice(-PASSADAS_VISIVEIS), ...todas.filter(d => d >= this.hoje)];
-      this.proximaData = this.datas.find(d => d >= this.hoje);
+      // só as datas que ainda não passaram (a de hoje continua aparecendo)
+      this.datas = this.evento.diasDeEvento.map(d => new Date(d)).filter(d => d >= this.hoje);
+      this.proximaData = this.datas[0];
       this.mapaUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(this.evento.endereco);
       this.regional = this.eventoService.tipoDoEvento(this.evento) === 'regional';
     });
